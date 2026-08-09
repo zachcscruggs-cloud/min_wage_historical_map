@@ -7,83 +7,71 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&display=swap');
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    background: #0a0a0f;
-    color: #e8e0d0;
-    font-family: 'DM Mono', monospace;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background: #ffffff;
+    color: #111111;
     min-height: 100vh;
     overflow-x: hidden;
   }
 
-  .grain {
-    position: fixed; inset: 0; pointer-events: none; z-index: 999;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    opacity: 0.5;
-  }
-
   header {
-    padding: 2rem 2rem 0.5rem;
-    border-bottom: 1px solid #2a2a3a;
+    padding: 18px 24px 14px;
+    border-bottom: 1px solid #111111;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .title-block h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    letter-spacing: 0.06em;
-    line-height: 1;
-    color: #f0e8d0;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
   }
 
   .title-block p {
-    font-size: 0.7rem;
-    color: #6a6a7a;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-top: 0.3rem;
+    font-size: 12px;
+    color: #555555;
+    font-style: italic;
+    margin-top: 2px;
   }
 
   .fed-badge {
-    background: #1a1a2a;
-    border: 1px solid #3a3a5a;
-    border-radius: 4px;
-    padding: 0.6rem 1rem;
+    border: 1px solid #111111;
+    padding: 8px 14px;
     text-align: right;
-    min-width: 160px;
+    min-width: 150px;
   }
 
   .fed-badge .label {
-    font-size: 0.6rem;
-    color: #6a6a7a;
+    font-size: 10.5px;
+    color: #555555;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
   }
 
   .fed-badge .value {
-    font-size: 1.6rem;
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 0.05em;
-    color: #c8b87a;
+    font-size: 22px;
+    font-family: Georgia, serif;
+    color: #111111;
   }
 
   .main {
     display: grid;
-    grid-template-columns: 1fr 220px;
+    grid-template-columns: 1fr 230px;
     gap: 0;
-    height: calc(100vh - 100px);
+    height: calc(100vh - 90px);
     min-height: 500px;
   }
 
   .map-section {
     position: relative;
-    padding: 1rem;
+    padding: 10px;
   }
 
   #map svg {
@@ -93,30 +81,32 @@
   }
 
   .state-path {
-    stroke: #0a0a0f;
+    stroke: #111111;
     stroke-width: 0.8;
     cursor: pointer;
     transition: opacity 0.15s;
   }
 
-  .state-path:hover { opacity: 0.82; }
+  .state-path:hover { opacity: 0.75; stroke: #111111; }
 
   .sidebar {
-    background: #0f0f18;
-    border-left: 1px solid #2a2a3a;
-    padding: 1.2rem;
+    background: #ffffff;
+    border-left: 1px solid #111111;
+    padding: 16px 18px;
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 20px;
     overflow-y: auto;
   }
 
   .sidebar-label {
-    font-size: 0.6rem;
-    color: #5a5a6a;
+    font-size: 11px;
+    color: #555555;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
-    margin-bottom: 0.4rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 4px;
   }
 
   /* Year slider */
@@ -125,50 +115,55 @@
   }
 
   #yearDisplay {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 3.2rem;
-    letter-spacing: 0.05em;
-    color: #f0e8d0;
+    font-family: Georgia, serif;
+    font-size: 2.4rem;
+    color: #111111;
     line-height: 1;
-    margin-bottom: 0.5rem;
+    margin-bottom: 8px;
   }
 
   input[type=range] {
     -webkit-appearance: none;
     width: 100%;
-    height: 3px;
-    background: #2a2a3a;
-    border-radius: 2px;
+    height: 2px;
+    background: #cccccc;
     outline: none;
     cursor: pointer;
   }
 
   input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 14px;
-    height: 14px;
-    background: #c8b87a;
+    width: 12px;
+    height: 12px;
+    background: #111111;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  input[type=range]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #111111;
+    border: none;
     border-radius: 50%;
     cursor: pointer;
   }
 
   .play-btn {
     width: 100%;
-    margin-top: 0.7rem;
-    padding: 0.5rem;
-    background: none;
-    border: 1px solid #3a3a5a;
-    color: #c8b87a;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
+    margin-top: 10px;
+    padding: 6px 8px;
+    background: #ffffff;
+    border: 1px solid #111111;
+    color: #111111;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
-    border-radius: 3px;
-    transition: background 0.15s, color 0.15s;
   }
 
-  .play-btn:hover, .play-btn.playing { background: #c8b87a22; }
+  .play-btn:hover, .play-btn.playing { background: #111111; color: #ffffff; }
 
   /* Legend */
   .legend-bar {
@@ -178,37 +173,37 @@
   }
 
   .legend-gradient {
-    height: 120px;
-    width: 24px;
-    border-radius: 2px;
+    height: 110px;
+    width: 20px;
+    border: 1px solid #111111;
     background: linear-gradient(to bottom, #08306b, #2171b5, #6baed6, #deebf7);
   }
 
   .legend-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
 
   .legend-labels {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 120px;
-    font-size: 0.65rem;
-    color: #8a8a9a;
+    height: 110px;
+    font-size: 11px;
+    color: #555555;
   }
 
   /* Tooltip */
   #tooltip {
     position: fixed;
     pointer-events: none;
-    background: #12121e;
-    border: 1px solid #3a3a5a;
-    padding: 0.7rem 0.9rem;
-    border-radius: 4px;
-    font-size: 0.72rem;
-    line-height: 1.6;
+    background: #ffffff;
+    border: 1px solid #111111;
+    padding: 8px 10px;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    line-height: 1.55;
     max-width: 200px;
     opacity: 0;
     transition: opacity 0.1s;
@@ -216,40 +211,34 @@
   }
 
   #tooltip .t-state {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.1rem;
-    letter-spacing: 0.06em;
-    color: #f0e8d0;
-    margin-bottom: 0.2rem;
+    font-size: 14px;
+    color: #111111;
+    margin-bottom: 2px;
   }
 
-  #tooltip .t-eff { color: #c8b87a; font-size: 0.85rem; font-weight: 500; }
-  #tooltip .t-row { color: #8a8a9a; font-size: 0.68rem; }
-  #tooltip .t-higher { color: #00c8a0; }
+  #tooltip .t-eff { color: #111111; font-size: 13px; font-weight: bold; }
+  #tooltip .t-row { color: #555555; font-size: 11px; }
+  #tooltip .t-higher { color: #1c3f8f; font-style: italic; }
 
   /* State detail panel */
   .detail-panel {
-    background: #141420;
-    border: 1px solid #2a2a3a;
-    border-radius: 4px;
-    padding: 0.8rem;
-    min-height: 80px;
+    border: 1px solid #111111;
+    padding: 10px;
+    min-height: 76px;
   }
 
   .detail-panel .d-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.3rem;
-    letter-spacing: 0.05em;
-    color: #f0e8d0;
+    font-size: 16px;
+    color: #111111;
   }
 
   .detail-panel .d-wage {
-    font-size: 2rem;
-    font-family: 'Bebas Neue', sans-serif;
-    color: #c8b87a;
+    font-size: 24px;
+    font-family: Georgia, serif;
+    color: #111111;
   }
 
-  .detail-panel .d-meta { font-size: 0.65rem; color: #6a6a7a; margin-top: 0.2rem; }
+  .detail-panel .d-meta { font-size: 11px; color: #555555; margin-top: 3px; }
 
   /* Top states */
   .top-list { list-style: none; }
@@ -257,28 +246,27 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.3rem 0;
-    border-bottom: 1px solid #1a1a28;
-    font-size: 0.68rem;
+    padding: 5px 0;
+    border-bottom: 1px dotted #cccccc;
+    font-size: 12.5px;
   }
 
   .top-list li:last-child { border-bottom: none; }
-  .top-list .rank { color: #4a4a5a; width: 16px; }
-  .top-list .st { color: #c0b8a0; flex: 1; margin-left: 6px; }
-  .top-list .wage { color: #c8b87a; }
+  .top-list .rank { color: #999999; width: 16px; }
+  .top-list .st { color: #111111; flex: 1; margin-left: 6px; }
+  .top-list .wage { color: #111111; font-weight: bold; }
 </style>
 </head>
 <body>
-<div class="grain"></div>
 
 <header>
   <div class="title-block">
-    <h1>Minimum Wage<br>Across America</h1>
-    <p>Effective minimum wage by state · 1960 – 2021</p>
+    <h1>Minimum Wage Across America</h1>
+    <p>Effective minimum wage by state, 1960&ndash;2021</p>
   </div>
   <div class="fed-badge">
     <div class="label">Sub-Minimum Wage</div>
-    <div class="value" id="fedWage">—</div>
+    <div class="value" id="fedWage">&mdash;</div>
   </div>
 </header>
 
@@ -290,13 +278,13 @@
       <div class="sidebar-label">Year</div>
       <div id="yearDisplay">2021</div>
       <input type="range" id="yearSlider" min="1960" max="2021" value="2021" step="1">
-      <button class="play-btn" id="playBtn">▶ Play Animation</button>
+      <button class="play-btn" id="playBtn">Play Animation</button>
     </div>
 
     <div>
       <div class="sidebar-label">Selected State</div>
       <div class="detail-panel" id="detailPanel">
-        <div style="color:#4a4a5a;font-size:0.7rem;margin-top:1rem;">Click a state</div>
+        <div style="color:#777777;font-size:12px;font-style:italic;">Click a state</div>
       </div>
     </div>
 
@@ -443,8 +431,8 @@ fetch('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json')
         if (!abbr) return;
         selectedState = abbr;
         updateDetail();
-        d3.selectAll('.state-path').attr('stroke-width', 0.8).attr('stroke', '#0a0a0f');
-        d3.select(this).attr('stroke', '#f0e8d0').attr('stroke-width', 2);
+        d3.selectAll('.state-path').attr('stroke-width', 0.8).attr('stroke', '#111111');
+        d3.select(this).attr('stroke', '#111111').attr('stroke-width', 2);
       });
 
     updateMap();
